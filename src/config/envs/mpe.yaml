@@ -1,0 +1,8 @@
+# MPE SimpleTag: three pursuers chase one evader. Only the pursuers can malfunction.
+env: "gymma"
+env_args:
+  key: "mpe:SimpleTag-v0"
+  time_limit: 25
+fault_targets: "pursuers"
+bootstrap_time_limit: False
+t_max: 2500000

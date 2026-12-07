@@ -1,0 +1,15 @@
+torch==2.4.1
+numpy==1.23.5
+scipy==1.10.1
+PyYAML==6.0.2
+sacred==0.8.7
+tensorboard-logger==0.1.0
+protobuf==3.20.3
+
+# Environments
+gym==0.20.0
+gymnasium==1.0.0
+lbforaging==2.0.0
+ma-gym==0.0.14
+mpe @ git+https://github.com/semitable/multiagent-particle-envs.git@2cef12f72a9192a819ef289646526801c39fb909
+seaborn==0.13.2  # imported by the mpe package

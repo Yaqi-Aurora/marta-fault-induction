@@ -1,0 +1,63 @@
+# --- Run ---
+runner: "marta"
+mac: "basic_mac"
+env: "gymma"
+env_args: {}
+batch_size_run: 1               # MARTA runs one environment
+t_max: 2000000                  # Total environment steps
+use_cuda: True                  # Use the GPU when available
+buffer_cpu_only: False          # Keep the replay buffers on the CPU
+
+# --- Evaluation and logging ---
+test_nepisode: 100              # Evaluation episodes
+test_interval: 25000            # Evaluate every {} steps
+final_evaluation: True          # Evaluate (and save) the final policy
+evaluation_epsilon: 0.0
+log_interval: 25000
+runner_log_interval: 10000
+learner_log_interval: 10000
+use_tensorboard: True
+save_model: True
+save_model_interval: 500000
+local_results_path: "results"
+checkpoint_path: ""             # Load a checkpoint from this directory
+load_step: 0                    # Step of the checkpoint to load (0: latest)
+evaluate: False                 # Only evaluate the loaded checkpoint
+save_replay: False
+
+# --- RL hyperparameters ---
+gamma: 0.99
+batch_size: 128                 # Episodes per update
+buffer_size: 5000               # Episodes in the replay buffer
+lr: 0.0005
+grad_norm_clip: 10
+td_loss: "clipped"              # "clipped" (Q in [-10, 20], TD error in [-100, 100]) or "mse"
+bootstrap_time_limit: True      # Bootstrap at the episode time limit (False: treat it as terminal)
+
+# --- Agent ---
+agent: "rnn"
+use_rnn: True
+hidden_dim: 64
+obs_agent_id: True
+obs_last_action: False
+obs_individual_obs: False
+
+# --- MARTA ---
+fault_probability: 0.2          # p: per-step malfunction probability at evaluation
+fix_fault_agent: False          # True: only `fixed_agent_index` can malfunction; False: any eligible agent
+fixed_agent_index: 1
+fault_targets: "all"            # Agents that can malfunction: "all" or "pursuers" (MPE SimpleTag)
+fault_policy: "worst_case"      # Malfunctioning actions: "worst_case" (learned Adversary) or "uniform" (random)
+switch_cost: 0.01               # c: cost of every malfunction induced by the Switcher
+fault_termination_probability: 1.0   # Per-step end probability of an induced malfunction (1: the Switcher decides every step)
+switcher:                       # Switcher (discrete soft actor-critic)
+  hidden_dim: 16
+  actor_lr: 0.001
+  critic_lr: 0.01
+  alpha_lr: 0.01
+  target_entropy: -1
+  tau: 0.005
+  gamma: 0.95
+  buffer_size: 5000             # Transitions
+  batch_size: 64
+  train_interval: 100           # Environment steps between Switcher updates

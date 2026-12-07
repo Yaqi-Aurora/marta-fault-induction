@@ -1,0 +1,8 @@
+# Traffic Junction (ma-gym). env_args.n_max is the number of cars.
+env: "gymma"
+env_args:
+  key: "ma_gym:TrafficJunction4-v0"
+  time_limit: 50
+  n_max: 4
+bootstrap_time_limit: False
+t_max: 1500000

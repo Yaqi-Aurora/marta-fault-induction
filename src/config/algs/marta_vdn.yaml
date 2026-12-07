@@ -1,0 +1,16 @@
+# MARTA with a VDN backbone.
+name: "marta_vdn"
+
+action_selector: "epsilon_greedy"
+epsilon_start: 1.0
+epsilon_finish: 0.05
+epsilon_anneal_time: 50000
+
+learner: "q_learner"
+agent_output_type: "q"
+double_q: True
+target_update_interval_or_tau: 200
+standardise_returns: False
+standardise_rewards: True
+
+mixer: "vdn"

@@ -1,0 +1,15 @@
+MARTA
+
+This code is derived from PyMARL (https://github.com/oxwhirl/pymarl) and
+EPyMARL (https://github.com/uoe-agents/epymarl), both licensed under the
+Apache License 2.0.
+
+Additional source attributions retained in the code:
+- DCG: https://github.com/wendelinboehmer/dcg (src/modules/agents/rnn_agent.py).
+- Eric Jang's Gumbel-Softmax: https://github.com/ericjang/gumbel-softmax
+  (adapted functions in src/controllers/maddpg_controller.py; MIT License,
+  Copyright (c) 2016 Eric Jang).
+- FACMAC: https://github.com/oxwhirl/facmac
+  (src/learners/maddpg_learner.py and src/modules/critics/maddpg.py).
+- fast-marl: https://github.com/semitable/fast-marl
+  (src/components/standarize_stream.py).

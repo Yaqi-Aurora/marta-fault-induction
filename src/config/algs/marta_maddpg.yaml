@@ -1,0 +1,15 @@
+# MARTA with a (discrete-action) MADDPG backbone.
+name: "marta_maddpg"
+
+mac: "maddpg_mac"
+learner: "maddpg_learner"
+agent_output_type: "pi_logits"
+critic_type: "maddpg_critic"
+hidden_dim: 128
+lr: 0.0005
+batch_size: 32
+buffer_size: 50000
+reg: 0.001
+target_update_interval_or_tau: 200
+standardise_returns: False
+standardise_rewards: True

@@ -1,0 +1,7 @@
+# Level-Based Foraging: 5x5 grid, 4 agents, 1 food item.
+env: "gymma"
+env_args:
+  key: "Foraging-5x5-4p-1f-v3"
+  time_limit: 25
+bootstrap_time_limit: False
+t_max: 3000000
