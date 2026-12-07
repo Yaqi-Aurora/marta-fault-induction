@@ -41,15 +41,6 @@ bash scripts/run_main_experiments.sh lbf_qmix tj_vdn    # selected experiments
 SEEDS="0 1 2" bash scripts/run_main_experiments.sh mpe_qmix
 ```
 
-## Code
-
-| File | Content |
-|---|---|
-| [`src/runners/marta_runner.py`](src/runners/marta_runner.py) | Episodes with the Switcher, the Adversary and agent malfunctions |
-| [`src/learners/switcher.py`](src/learners/switcher.py) | Switcher (discrete soft actor-critic) |
-| [`src/learners/q_learner.py`](src/learners/q_learner.py) | QMIX / VDN learner, used for the team and the Adversary |
-| [`src/learners/maddpg_learner.py`](src/learners/maddpg_learner.py) | MADDPG learner, used for the team and the Adversary |
-
 ## Citation
 
 ```bibtex
